@@ -4,37 +4,62 @@
 
 This project focuses on user and group administration in a Linux environment.
 
-The goal is to practice managing user accounts, modifying group memberships, controlling account access, and changing file ownership using Linux command-line tools.
+The objective is to understand how Linux manages user accounts, group memberships, file ownership, and administrative privileges.
 
 ## Objectives
 
-- Create and remove Linux user accounts.
+- Understand how to create and remove user accounts.
 - Manage primary and supplementary groups.
-- Modify user account information.
+- Learn how to modify user account information.
 - Understand account locking.
 - Change file and directory ownership.
-- Perform administrative tasks using `sudo`.
+- Practice administrative commands using `sudo`.
 
 ## Commands and Tools
+
+### User Management
 
 | Command | Description |
 |---|---|
 | `useradd` | Creates a new user account. |
 | `userdel -r` | Removes a user account and its home directory. |
-| `usermod -g` | Changes a user's primary group. |
+
+### Group Management
+
+| Command | Description |
+|---|---|
+| `usermod -g` | Changes the primary group. |
 | `usermod -G` | Sets supplementary groups. |
 | `usermod -aG` | Adds supplementary groups without replacing existing memberships. |
+
+### Additional Commands Studied
+
+| Command | Description |
+|---|---|
 | `usermod -d` | Changes the user's home directory path. |
-| `usermod -l` | Changes a user's login name. |
-| `usermod -L` | Locks a user account's password. |
+| `usermod -l` | Changes the user's login name. |
+| `usermod -L` | Locks a user's password. |
+
+### File Ownership and Administrative Privileges
+
+| Command | Description |
+|---|---|
 | `chown` | Changes file or directory ownership. |
 | `sudo` | Executes commands with elevated privileges when authorized. |
 
 ## Practical Activities
 
-This section will document the commands used during the lab, their parameters, and the results obtained.
+During the lab, I practiced creating a user, modifying group memberships, changing file ownership, and removing a user account.
 
-Screenshots will be included as evidence of the activities performed.
+The activity also provided opportunities to analyze command-line error messages and understand how Linux responds to incorrect commands or operations involving accounts that no longer exist.
+
+## Errors and Troubleshooting
+
+During the exercise, some commands returned error messages.
+
+Instead of ignoring these messages, I used them as learning opportunities to understand command syntax, group configuration, file paths, and user account management.
+
+The original laboratory screenshot is included as evidence of the practical activity.
 
 ## Skills Demonstrated
 
@@ -44,10 +69,11 @@ Screenshots will be included as evidence of the activities performed.
 - File Ownership
 - Privilege Management
 - Linux Command Line
+- Basic Troubleshooting
 
 ## What I Learned
 
-This exercise provides practical experience with Linux user and group administration. It helps develop an understanding of how accounts, group memberships, ownership, and administrative privileges are managed in a Linux environment.
+This activity helped me understand how Linux user accounts and groups are managed. I also gained practical experience using administrative commands, changing file ownership, and interpreting terminal error messages.
 
 ## Project Type
 
