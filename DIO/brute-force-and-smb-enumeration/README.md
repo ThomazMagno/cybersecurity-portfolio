@@ -358,7 +358,54 @@ The activities demonstrated several security risks related to authentication and
 - Review the need to keep legacy or unnecessary services enabled.
 - Use secure authentication protocols and configurations.
 
-## 13. Conclusion
+## 13. DVWA Automated Login Test – Medusa
+
+### Objective
+
+Evaluate the use of Medusa for testing a web login form in the DVWA environment.
+
+### Environment
+
+- Target: `192.168.56.101/dvwa/login.php`
+- Application: DVWA
+- Tool: Medusa v2.3
+- Security level: High
+
+### Test Results
+
+During the test, Medusa displayed several warnings:
+
+```text
+WARNING: Invalid method: PAGE.
+WARNING: Invalid method: FORM.
+Invalid method: FORM.
+```
+
+After these warnings, the tool reported several username/password combinations as:
+
+```text
+ACCOUNT FOUND [SUCCESS]
+```
+
+However, these results were considered inconclusive.
+
+The method warnings indicated that the HTTP parameters were not being interpreted correctly. Therefore, the reported successful combinations could not be considered reliable evidence of valid authentication.
+
+### Technical Analysis
+
+This test demonstrated that configuring an HTTP authentication module requires understanding the web application's login mechanism and the parameters supported by the tool.
+
+It also highlighted the importance of validating automated tool output instead of assuming that every reported success represents valid credentials.
+
+### Conclusion
+
+The automated DVWA test was documented as an unsuccessful and inconclusive attempt.
+
+Manual authentication and HTTP request inspection were used as complementary analysis methods.
+
+No successful automated authentication through Medusa was confirmed.
+
+## 14. Conclusion
 
 This module provided practical experience with network reconnaissance, username and password list creation, FTP and SMB authentication testing, and service enumeration.
 
@@ -368,7 +415,7 @@ The identification and verification of the `msfadmin` credentials demonstrated t
 
 The lab also provided an opportunity to understand the importance of analyzing exposed services, controlling access, and monitoring authentication activity.
 
-## 14. Lab Scope and Authorization
+## 15. Lab Scope and Authorization
 
 All documented activities were performed as part of an educational cybersecurity training exercise in an isolated Oracle VirtualBox environment.
 
@@ -383,7 +430,7 @@ These activities must not be reproduced against third-party systems without expl
 **Evidence:** Screenshots of commands and results organized in the lab's `screenshots/` directory.
 
 
-## 15. Artificial Intelligence Usage Disclosure
+## 16. Artificial Intelligence Usage Disclosure
 
 This report was prepared with the assistance of ChatGPT (OpenAI) for content organization, proofreading, technical concept explanations, and documentation of the activities performed.
 
