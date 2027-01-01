@@ -10,13 +10,13 @@ All exercises were performed in an isolated virtual environment using Kali Linux
 
 ## 2. Lab Environment
 
-## |    Component      |                Description               |
-
-   | Testing machine   | Kali Linux                               |
-   | Target machine    | Metasploitable 2                         |
-   | Virtualization    | Oracle VirtualBox                        |
-   | Target IP address | `192.168.56.101`                         |
-   | Tools             | Nmap, Medusa, FTP, enum4linux, smbclient |
+| Component | Description |
+|---|---|
+| Testing machine | Kali Linux |
+| Target machine | Metasploitable 2 |
+| Virtualization | Oracle VirtualBox |
+| Target IP address | `192.168.56.101` |
+| Tools | Nmap, Medusa, FTP, enum4linux, smbclient |
 
 ## 3. Network Connectivity Check
 
@@ -26,8 +26,9 @@ Verify network communication between the Kali Linux machine and the Metasploitab
 
 ### Command Executed
 
+```bash
 ping -c 4 192.168.56.101
-
+```
 
 ### Command Breakdown
 
@@ -47,27 +48,29 @@ Nmap (Network Mapper).
 
 ### First Command Executed
 
+```bash
 nmap -sV -p 21,22,80,445,139 192.168.56.101
-
+```
 
 ### Second Command Executed
 
+```bash
 sudo nmap -n -sV -p 21,22,80,445,139 192.168.56.101
-
+```
 
 The `-n` option was added to disable DNS resolution during the scan.
 
 ### Command Breakdown
 
-## |     Parameter      |                   Description                        |
-
-   | `sudo`             | Executes the command with administrative privileges. |
-   | `nmap`             | Starts the network reconnaissance tool.              |
-   | `-n`               | Disables DNS name resolution.                        |
-   | `-sV`              | Attempts to identify service versions.               |
-   | `-p`               | Specifies the ports to scan.                         |
-   | `21,22,80,445,139` | Selected ports for the scan.                         |
-   | `192.168.56.101`   | Target machine IP address.                           |
+| Parameter | Description |
+|---|---|
+| `sudo` | Executes the command with administrative privileges. |
+| `nmap` | Starts the network reconnaissance tool. |
+| `-n` | Disables DNS name resolution. |
+| `-sV` | Attempts to identify service versions. |
+| `-p` | Specifies the ports to scan. |
+| `21,22,80,445,139` | Selected ports for the scan. |
+| `192.168.56.101` | Target machine IP address. |
 
 ### Selected Ports
 
@@ -85,37 +88,42 @@ Create text files containing usernames and passwords for the FTP authentication 
 
 ### 5.1. Creating the User List
 
+```bash
 echo -e "user\nmsfadmin\nadmin\nroot" > user.txt
-
+```
 
 Contents of `user.txt`:
 
+```text
 user
 msfadmin
 admin
 root
-
+```
 
 ### 5.2. Creating the Password List
 
+```bash
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
-
+```
 
 Contents of `pass.txt`:
 
+```text
 123456
 password
 qwerty
 msfadmin
+```
 
 ### Command Explanation
 
-## | Element |                               Description                              |
-
-   | `echo`  | Displays or writes text.                                               |
-   | `-e`    | Enables interpretation of special sequences such as `\n`.              |
-   | `\n`    | Represents a line break.                                               |
-   | `>`     | Redirects command output to a file, overwriting its previous contents. |
+| Element | Description |
+|---|---|
+| `echo` | Displays or writes text. |
+| `-e` | Enables interpretation of special sequences such as `\n`. |
+| `\n` | Represents a line break. |
+| `>` | Redirects command output to a file, overwriting its previous contents. |
 
 ## 6. FTP Authentication Testing with Medusa
 
@@ -129,19 +137,20 @@ Medusa — an authentication auditing tool.
 
 ### Command Executed
 
+```bash
 medusa -h 192.168.56.101 -U user.txt -P pass.txt -M ftp -t 6
-
+```
 
 ### Command Breakdown
 
-## | Parameter |              Description                 |
-
-   | `medusa`  | Starts the Medusa tool.                  |
-   | `-h`      | Specifies the target host.               |
-   | `-U`      | Specifies the file containing usernames. |
-   | `-P`      | Specifies the file containing passwords. |
-   | `-M ftp`  | Selects the FTP authentication module.   |
-   | `-t 6`    | Sets six concurrent tasks.               |
+| Parameter | Description |
+|---|---|
+| `medusa` | Starts the Medusa tool. |
+| `-h` | Specifies the target host. |
+| `-U` | Specifies the file containing usernames. |
+| `-P` | Specifies the file containing passwords. |
+| `-M ftp` | Selects the FTP authentication module. |
+| `-t 6` | Sets six concurrent tasks. |
 
 ### Observed Result
 
@@ -160,13 +169,16 @@ Verify whether the identified credentials allowed successful authentication to t
 
 ### Command Executed
 
+```bash
 ftp 192.168.56.101
-
+```
 
 After establishing the connection, the following credentials were entered:
 
+```text
 Username: msfadmin
 Password: msfadmin
+```
 
 ### Observed Result
 
@@ -186,24 +198,28 @@ enum4linux.
 
 ### Command Executed
 
+```bash
 enum4linux -a 192.168.56.101 | tee enum4_output.txt
+```
 
 ### Command Breakdown
 
-## |      Element       |                Description                   |
-
-   | `enum4linux`       | Tool used for SMB information enumeration.   |
-   | `-a`               | Requests a broad set of enumeration checks.  |
-   | `192.168.56.101`   | Target machine IP address.                   |
-   | `\|`               | Passes the output of one command to another. |
-   | `tee`              | Displays the output and saves it to a file.  |
-   | `enum4_output.txt` | File used to store the enumeration output.   |
+| Element | Description |
+|---|---|
+| `enum4linux` | Tool used for SMB information enumeration. |
+| `-a` | Requests a broad set of enumeration checks. |
+| `192.168.56.101` | Target machine IP address. |
+| `\|` | Passes the output of one command to another. |
+| `tee` | Displays the output and saves it to a file. |
+| `enum4_output.txt` | File used to store the enumeration output. |
 
 ### Viewing the Results
 
 The following command was used to view the stored output:
 
+```bash
 less enum4_output.txt
+```
 
 The `less` utility allows users to view file contents directly in the terminal, one page at a time.
 
@@ -215,25 +231,32 @@ Create text files containing usernames and passwords for the SMB authentication 
 
 ### 9.1. Creating the User List
 
+```bash
 echo -e "user\nmsfadmin\nservice" > smb_users.txt
-
+```
 
 Contents of `smb_users.txt`:
 
+```text
 user
 msfadmin
 service
+```
 
 ### 9.2. Creating the Password List
 
+```bash
 echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt
+```
 
 Contents of `senhas_spray.txt`:
 
+```text
 password
 123456
 Welcome123
 msfadmin
+```
 
 ### Explanation
 
@@ -251,19 +274,21 @@ Medusa.
 
 ### Command Executed
 
+```bash
 medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
+```
 
 ### Command Breakdown
 
-## | Parameter  |          Description            |
-
-   | `medusa`   | Authentication auditing tool.   | 
-   | `-h`       | Target host address.            |
-   | `-U`       | File containing usernames.      |
-   | `-P`       | File containing test passwords. |
-   | `-M smbnt` | SMB/NTLM authentication module. |
-   | `-t 2`     | Sets two concurrent tasks.      |
-   | `-T 50`    | Sets the host-level task limit. |
+| Parameter | Description |
+|---|---|
+| `medusa` | Authentication auditing tool. |
+| `-h` | Target host address. |
+| `-U` | File containing usernames. |
+| `-P` | File containing test passwords. |
+| `-M smbnt` | SMB/NTLM authentication module. |
+| `-t 2` | Sets two concurrent tasks. |
+| `-T 50` | Sets the host-level task limit. |
 
 ### Observed Result
 
@@ -286,20 +311,24 @@ smbclient.
 
 ### Command Executed
 
+```bash
 smbclient -L //192.168.56.101 -U msfadmin
+```
 
 After execution, the account password was requested:
 
+```text
 msfadmin
+```
 
 ### Command Breakdown
 
-## |     Parameter      |                    Description                    |
-
-   | `smbclient`        | Client utility for interacting with SMB services. |
-   | `-L`               | Requests a list of available server shares.       |
-   | `//192.168.56.101` | SMB server address.                               |
-   | `-U msfadmin`      | Specifies the username used for authentication.   |
+| Parameter | Description |
+|---|---|
+| `smbclient` | Client utility for interacting with SMB services. |
+| `-L` | Requests a list of available server shares. |
+| `//192.168.56.101` | SMB server address. |
+| `-U msfadmin` | Specifies the username used for authentication. |
 
 ### Observed Result
 
@@ -352,11 +381,3 @@ These activities must not be reproduced against third-party systems without expl
 **Status:** Brute-force module completed. Practical challenge assigned by the instructor is pending.
 
 **Evidence:** Screenshots of commands and results organized in the lab's `screenshots/` directory.
-
-
-## 15. Artificial Intelligence Usage Disclosure
-
-This report was prepared with the assistance of ChatGPT (OpenAI) for content organization, proofreading, technical concept explanations, and documentation of the activities performed.
-
-I personally carried out the practical procedures, commands, and tests in the lab environment described in this document.
-
