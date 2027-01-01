@@ -381,3 +381,11 @@ These activities must not be reproduced against third-party systems without expl
 **Status:** Brute-force module completed. Practical challenge assigned by the instructor is pending.
 
 **Evidence:** Screenshots of commands and results organized in the lab's `screenshots/` directory.
+
+
+## 15. Artificial Intelligence Usage Disclosure
+
+This report was prepared with the assistance of ChatGPT (OpenAI) for content organization, proofreading, technical concept explanations, and documentation of the activities performed.
+
+I personally carried out the practical procedures, commands, and tests in the lab environment described in this document.
+
